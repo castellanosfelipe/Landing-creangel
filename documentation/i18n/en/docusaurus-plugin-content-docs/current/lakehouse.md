@@ -24,7 +24,7 @@ Run analytical queries with columnar storage designed to optimize data scans and
 
 ### Exporting query results
 
-Export query results as CSV, JSON or XML files to share them or use them in other tools.
+Export query results as tables and structured data to share them or use them in other tools.
 
 ### Loading datasets
 

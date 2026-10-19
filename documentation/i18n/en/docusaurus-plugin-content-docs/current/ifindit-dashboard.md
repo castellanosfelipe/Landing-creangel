@@ -28,7 +28,7 @@ Connect panels to the sources registered in IFINDIT DATA CATALOG. This integrati
 
 ### Dashboard publishing and result exports
 
-Set a dashboard as public or private and publish it for viewing. Export records and visualizations in formats such as PNG, PDF, CSV or Excel to share results with other teams.
+Set a dashboard as public or private and publish it for viewing. Export records and visualizations as images, documents and spreadsheets to share results with other teams.
 
 ### AI interpretation of charts
 

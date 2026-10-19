@@ -12,7 +12,7 @@ Organize incoming communications, identify key information and track each docume
 
 ### Document uploads
 
-Upload communications as PDFs, images or text documents to begin reviewing them. Select multiple files and review the list before confirming the upload.
+Upload communications as images or text documents to begin reviewing them. Select multiple files and review the list before confirming the upload.
 
 ### Text recognition with OCR
 

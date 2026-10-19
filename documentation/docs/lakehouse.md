@@ -24,7 +24,7 @@ Procese consultas analíticas con almacenamiento en columnas, diseñado para opt
 
 ### Exportación de resultados
 
-Exporte los resultados de las consultas en archivos CSV, JSON o XML para compartirlos o utilizarlos en otras herramientas.
+Exporte los resultados de las consultas como tablas y datos estructurados para compartirlos o utilizarlos en otras herramientas.
 
 ### Carga de conjuntos de datos
 

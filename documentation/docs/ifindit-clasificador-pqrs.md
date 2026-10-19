@@ -12,7 +12,7 @@ Organice las comunicaciones recibidas, identifique datos clave y consulte el est
 
 ### Carga de documentos
 
-Cargue comunicaciones en PDF, imágenes o documentos de texto para iniciar su revisión. Puede seleccionar varios archivos y revisar la lista antes de confirmar la carga.
+Cargue comunicaciones como imágenes o documentos de texto para iniciar su revisión. Puede seleccionar varios archivos y revisar la lista antes de confirmar la carga.
 
 ### Reconocimiento de texto con OCR
 

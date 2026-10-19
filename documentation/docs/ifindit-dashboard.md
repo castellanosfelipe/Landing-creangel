@@ -28,7 +28,7 @@ Conecte los paneles con las fuentes registradas en IFINDIT DATA CATALOG. Esta in
 
 ### Publicación de tableros y exportación de resultados
 
-Defina si un tablero es público o privado y publíquelo para su consulta. Exporte registros y visualizaciones en formatos como PNG, PDF, CSV o Excel para compartir los resultados con otros equipos.
+Defina si un tablero es público o privado y publíquelo para su consulta. Exporte registros y visualizaciones como imágenes, documentos y hojas de cálculo para compartir los resultados con otros equipos.
 
 ### Interpretación de gráficos con IA
 
