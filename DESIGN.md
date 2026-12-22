@@ -8,7 +8,7 @@
 
 ## 1. Logos
 
-Archivos en `design-system/logos/`.
+Archivos en `public/multimedia/imagenes/`, con el prefijo `act-NNNN-` delante de cada nombre (por ejemplo, `act-0002-logoweb-01.png`).
 
 | Archivo | Tamaño real | Uso en el original | Tamaño mostrado |
 |---|---|---|---|
