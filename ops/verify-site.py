@@ -45,6 +45,12 @@ def verify(root, base):
     features=sum(p.read_text('utf-8').count('class="feature-item"') for p in root.glob('productos/*/index.html'))
     features+=sum(p.read_text('utf-8').count('class="feature-item"') for p in root.glob('plataforma/*/index.html'))
     if features!=1222: errors.append({'feature_count':features,'expected':1222})
+    # Las cinco fichas de producto del inicio llevan su ilustración animada, no un icono.
+    for name in ['index.html','en/index.html']:
+        if not (root/name).is_file(): continue
+        scripts=[root/'assets'/'js'/ref.rsplit('/',1)[1] for ref in parsed[root/name].refs if '/js/index-' in ref]
+        plates=sum(len(re.findall(r'class=\\?"plate23',p.read_text('utf-8'))) for p in scripts if p.is_file())
+        if plates!=5: errors.append({'home_product_illustrations':plates,'expected':5,'file':name})
     return {'passed':not errors,'html_pages':len(parsed),'internal_references':refs,'features_preserved':features,'errors':errors}
 
 if __name__=='__main__':
