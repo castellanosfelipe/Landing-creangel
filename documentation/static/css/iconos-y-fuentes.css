@@ -1,0 +1,20 @@
+/* Fuentes e iconos de la documentación. Va aparte del tema porque webpack no debe resolver estas rutas: son archivos de static/. */
+@font-face {font-family: "Open Sans"; font-weight: 300; font-display: swap; src: url(/documentacion/fonts/open-sans-300.woff2) format("woff2");}
+@font-face {font-family: "Open Sans"; font-weight: 400; font-display: swap; src: url(/documentacion/fonts/open-sans-400.woff2) format("woff2");}
+@font-face {font-family: Poppins; font-weight: 400; font-display: swap; src: url(/documentacion/fonts/poppins-400.woff2) format("woff2");}
+@font-face {font-family: Poppins; font-weight: 600; font-display: swap; src: url(/documentacion/fonts/poppins-600.woff2) format("woff2");}
+@font-face {font-family: Hind; font-weight: 400; font-display: swap; src: url(/documentacion/fonts/hind-400.woff2) format("woff2");}
+.menu__link[href$="/ifindit-search/"]::before {background-image: url(/documentacion/icons/search.svg);}
+.menu__link[href$="/ifindit-dashboard/"]::before {background-image: url(/documentacion/icons/dashboard.svg);}
+.menu__link[href$="/ifindit-data-catalog/"]::before {background-image: url(/documentacion/icons/data-catalog.svg);}
+.menu__link[href$="/ifindit-chatgen/"]::before {background-image: url(/documentacion/icons/chatgen.svg);}
+.menu__link[href$="/ifindit-clasificador-pqrs/"]::before {background-image: url(/documentacion/icons/clasificador-pqrs.svg);}
+.menu__link[href$="/lakehouse/"]::before {background-image: url(/documentacion/icons/lakehouse.svg);}
+.menu__link[href$="/auth-iam/"]::before {background-image: url(/documentacion/icons/auth-iam.svg);}
+.docs-doc-id-intro li:has(> p > a[href$="/ifindit-search/"])::before {background-image: url(/documentacion/icons/search.svg);}
+.docs-doc-id-intro li:has(> p > a[href$="/ifindit-dashboard/"])::before {background-image: url(/documentacion/icons/dashboard.svg);}
+.docs-doc-id-intro li:has(> p > a[href$="/ifindit-data-catalog/"])::before {background-image: url(/documentacion/icons/data-catalog.svg);}
+.docs-doc-id-intro li:has(> p > a[href$="/ifindit-chatgen/"])::before {background-image: url(/documentacion/icons/chatgen.svg);}
+.docs-doc-id-intro li:has(> p > a[href$="/ifindit-clasificador-pqrs/"])::before {background-image: url(/documentacion/icons/clasificador-pqrs.svg);}
+.docs-doc-id-intro li:has(> p > a[href$="/lakehouse/"])::before {background-image: url(/documentacion/icons/lakehouse.svg);}
+.docs-doc-id-intro li:has(> p > a[href$="/auth-iam/"])::before {background-image: url(/documentacion/icons/auth-iam.svg);}

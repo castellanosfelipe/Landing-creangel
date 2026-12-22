@@ -10,35 +10,28 @@ This documentation presents the capabilities of the five IFINDIT products and th
 
 ## Products
 
-### [IFINDIT SEARCH](./ifindit-search.md)
+- [IFINDIT SEARCH](./ifindit-search.md)
+  Find information from different sources across your organization with a single search, and review results using filters and context.
 
-Find information from different sources across your organization with a single search, and review results using filters and context.
+- [IFINDIT DASHBOARD](./ifindit-dashboard.md)
+  Bring data from different sources into dashboards with charts, maps and tables to explore indicators, identify trends and share results.
 
-### [IFINDIT DASHBOARD](./ifindit-dashboard.md)
+- [IFINDIT DATA CATALOG](./ifindit-data-catalog.md)
+  Document assets, terms and policies so your teams can find available data and understand its meaning and the rules for its use.
 
-Bring data from different sources into dashboards with charts, maps and tables to explore indicators, identify trends and share results.
+- [IFINDIT CHATGEN](./ifindit-chatgen.md)
+  Explore your organization's knowledge through assistants that answer from documents, maintain conversation context and use connected tools.
 
-### [IFINDIT DATA CATALOG](./ifindit-data-catalog.md)
-
-Document assets, terms and policies so your teams can find available data and understand its meaning and the rules for its use.
-
-### [IFINDIT CHATGEN](./ifindit-chatgen.md)
-
-Explore your organization's knowledge through assistants that answer from documents, maintain conversation context and use connected tools.
-
-### [IFINDIT PQRS CLASSIFIER](./ifindit-clasificador-pqrs.md)
-
-Upload and classify communications, extract key information, and review each document's status and history throughout processing.
+- [IFINDIT PQRS CLASSIFIER](./ifindit-clasificador-pqrs.md)
+  Upload and classify communications, extract key information, and review each document's status and history throughout processing.
 
 ## Shared platform foundation
 
-### [IFINDIT LAKEHOUSE](./lakehouse.md)
+- [IFINDIT LAKEHOUSE](./lakehouse.md)
+  IFINDIT LAKEHOUSE brings together storage, SQL queries and analytical processing to work with datasets in different formats.
 
-IFINDIT LAKEHOUSE brings together storage, SQL queries and analytical processing to work with datasets in different formats.
-
-### [IFINDIT Auth IAM](./auth-iam.md)
-
-IFINDIT Auth IAM lets you manage identities, organizations, groups, roles and permissions to control access to the platform's applications and services.
+- [IFINDIT Auth IAM](./auth-iam.md)
+  IFINDIT Auth IAM lets you manage identities, organizations, groups, roles and permissions to control access to the platform's applications and services.
 
 ## Resources and support
 

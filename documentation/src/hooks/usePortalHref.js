@@ -1,8 +1,8 @@
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const localizedRoutes = new Set([
-  '/', '/productos/', '/plataforma/', '/recursos/documentos/',
-  '/recursos/multimedia/', '/contacto/', '/soporte/',
+  '/', '/productos/', '/plataforma/', '/casos-de-exito/', '/recursos/', '/recursos/documentos/',
+  '/recursos/multimedia/', '/empresa/quienes-somos/', '/buscar/', '/contacto/', '/soporte/',
 ]);
 
 export default function usePortalHref() {
