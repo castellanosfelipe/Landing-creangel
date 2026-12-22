@@ -61,6 +61,7 @@
     "/soporte/",
     "/buscar/",
     "/404.html",
+    "/empresa/trabaje-con-nosotros/",
     "/en/productos/",
     "/en/productos/ifindit-search/",
     "/en/productos/ifindit-dashboard/",
@@ -120,7 +121,8 @@
     "/en/contacto/",
     "/en/soporte/",
     "/en/buscar/",
-    "/en/404.html"
+    "/en/404.html",
+    "/en/empresa/trabaje-con-nosotros/"
   ],
   "redirects": {
     "pages": {
@@ -191,7 +193,6 @@
       "/job-posts/desarrollador-java-junior/": "/empresa/trabaje-con-nosotros/desarrollador-java-junior/",
       "/nosotros/": "/empresa/quienes-somos/",
       "/recursos/articulos/pagina/2/": "/recursos/articulos/",
-      "/empresa/trabaje-con-nosotros/": "/empresa/trabaje-con-nosotros/desarrollador-java-junior/",
       "/recursos/articulos/busqueda-empresarial/": "/recursos/articulos/",
       "/recursos/articulos/inteligencia-artificial/": "/recursos/articulos/"
     },
@@ -574,7 +575,8 @@
       "/contacto/",
       "/soporte/",
       "/buscar/",
-      "/404.html"
+      "/404.html",
+      "/empresa/trabaje-con-nosotros/"
     ]
   }
 }
