@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from export import fs, write
 
 TRANSLATABLE = {'alt', 'aria-label', 'aria-description', 'placeholder', 'title',
-    'data-title', 'data-alt', 'data-category-name', 'data-search-description', 'data-search'}
+    'data-title', 'data-alt', 'data-text', 'data-label', 'data-category-name', 'data-search-description', 'data-search'}
 METADATA = {'description', 'og:title', 'og:description', 'twitter:title', 'twitter:description'}
 NORMAL = lambda value: re.sub(r'\s+', ' ', value).strip()
 
@@ -42,7 +42,7 @@ class Localizer(HTMLParser):
             elif tag == 'html' and key == 'lang': value = 'en'
             elif tag == 'link' and values.get('rel') == 'canonical' and key == 'href':
                 value = self.context.origin + '/en' + self.route
-            elif key in ('href','src','poster','data-src') and tag != 'base':
+            elif key in ('href','src','poster','data-src','data-full') and tag != 'base':
                 value = self.context.link(value, self.route)
             elif key == 'srcset':
                 value = ', '.join(self.context.link(x.strip().split()[0],self.route) +
@@ -153,8 +153,8 @@ def decorate(text,route,language,origin,versions):
     alternatives=''.join('<link rel="alternate" hreflang="'+code+'" href="'+origin+dest+'">'
         for code,dest in (('es-CO',route),('en','/en'+route),('x-default',route)))
     text=text.replace('</head>',alternatives+'</head>',1)
-    needle='<button class="mobile-toggle"'
-    assert text.count(needle)==1
+    needle='<button class="mobile-toggle'
+    assert text.count(needle)==1, route
     text=text.replace(needle,switch(route,language)+needle,1)
     for name,token in versions.items():
         text=re.sub(r'('+re.escape(name)+r'\?v=)[0-9a-f]{12}',lambda m:m[1]+token,text)
@@ -167,17 +167,22 @@ def localize(public,config_path,catalog_path):
     context=Context(config,catalog)
     routes=config.get('localization',{}).get('spanish_routes',config['routes'])
     versions={name:hashlib.sha256((public/name).read_bytes()).hexdigest()[:12]
-              for name in ('assets/site.css','assets/site.js')}
+              for name in ('assets/site.css','assets/site.js') if (public/name).exists()}
     generated={}
     for route in routes:
         filename=route.lstrip('/')+'index.html' if route.endswith('/') else route.lstrip('/')
         text=clean_page((public/filename).read_text('utf-8'))
         parser=Localizer(text,route,context);parser.feed(text)
-        generated[route]=decorate(parser.result(),route,'en',context.origin,versions)
+        english=decorate(parser.result(),route,'en',context.origin,versions)
+        generated[route]=re.sub(r'(<script defer src=")([^"]*assets/js/[^"]*?)\.js(")',
+            lambda m:m[1]+m[2]+('.en' if (public/(m[2][m[2].index('assets/'):]+'.en.js')).exists() else '')+'.js'+m[3],english)
         write(public/filename,decorate(text,route,'es',context.origin,versions))
     search=json.loads(re.search(r'<script id="searchIndex" type="application/json">(.*?)</script>',generated['/buscar/'],re.S)[1])
     for row in search:
         original=urlsplit(urljoin(context.origin+'/buscar/',row['href'])).path
+        if original not in generated:
+            row.update({key:context.translate(row[key]) for key in ('title','description','type')})
+            continue
         row.update({key:context.translate(row[key]) for key in ('title','description','type')})
         row['href']=context.link(row['href'],'/buscar/')
         row['keywords']=' '.join(PageText(generated[original]).parts)

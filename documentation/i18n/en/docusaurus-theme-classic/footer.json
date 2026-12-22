@@ -1,18 +1,33 @@
 {
-  "link.title.Creangel": {
-    "message": "Creangel"
+  "link.title.Hablemos": {
+    "message": "Let’s talk"
+  },
+  "link.title.Documentación": {
+    "message": "Documentation"
+  },
+  "link.title.Explore": {
+    "message": "Explore"
   },
   "link.title.Recursos": {
     "message": "Resources"
   },
-  "link.title.Contacto": {
-    "message": "Contact"
+  "link.item.label.Bogotá, Colombia": {
+    "message": "Bogotá, Colombia"
+  },
+  "link.item.label.IFINDIT Clasificador de PQRS": {
+    "message": "IFINDIT PQRS Classifier"
   },
   "link.item.label.Plataforma IFINDIT": {
     "message": "IFINDIT platform"
   },
   "link.item.label.Productos": {
     "message": "Products"
+  },
+  "link.item.label.Casos de éxito": {
+    "message": "Success stories"
+  },
+  "link.item.label.Contacto": {
+    "message": "Contact"
   },
   "link.item.label.Documentos": {
     "message": "Documents"
@@ -25,5 +40,8 @@
   },
   "link.item.label.Solicitar demostración": {
     "message": "Request a demonstration"
+  },
+  "copyright": {
+    "message": "© 2026 Creangel Ltda."
   }
 }

@@ -1,17 +1,29 @@
 {
-  "title": {
-    "message": "Documentation"
-  },
   "logo.alt": {
     "message": "Creangel"
   },
-  "item.label.IFINDIT": {
-    "message": "IFINDIT"
+  "item.label.Productos": {
+    "message": "Products"
   },
-  "item.label.Sitio web": {
-    "message": "Website"
+  "item.label.Plataforma": {
+    "message": "Platform"
   },
-  "item.label.Soporte": {
-    "message": "Support"
+  "item.label.Casos de éxito": {
+    "message": "Success stories"
+  },
+  "item.label.Documentación": {
+    "message": "Documentation"
+  },
+  "item.label.Recursos": {
+    "message": "Resources"
+  },
+  "item.label.Creangel": {
+    "message": "Creangel"
+  },
+  "item.label.Buscar": {
+    "message": "Search"
+  },
+  "item.label.Solicitar demostración": {
+    "message": "Request a demonstration"
   }
 }

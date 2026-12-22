@@ -24,3 +24,19 @@ _site-*/
 /*.xlsx
 /*.xls
 /*.log
+
+# Review screenshots, previous page copies and browser profile. The porter does not read them.
+/design-system/inicio-v1/
+/design-system/inicio-web/
+/design-system/revision-sf/
+/design-system/respaldo/
+
+# OS junk and per-user agent settings.
+/%SystemDrive%/
+Thumbs.db
+.DS_Store
+desktop.ini
+.claude/settings.local.json
+
+# Mockup, herramientas del porter y logos de trabajo (no forman parte del sitio publicado)
+/design-system/

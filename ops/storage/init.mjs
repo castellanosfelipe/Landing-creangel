@@ -14,12 +14,18 @@ if(prior&&prior.origin!==origin)throw new Error('Conserve el origen de este volu
 if(!prior)await fs.cp('/app',workspace,{recursive:true});
 else {
   // Upgrade server/build/admin code while preserving all locally edited documents and media.
-  for(const name of ['ops','.pages','public','package.json','package-lock.json','documentation/plugins','documentation/src','documentation/docusaurus.config.js','documentation/package.json','documentation/package-lock.json']) {
+  for(const name of ['ops','.pages','public','package.json','package-lock.json','documentation/plugins','documentation/src','documentation/static','documentation/i18n/en/docusaurus-theme-classic','documentation/docusaurus.config.js','documentation/package.json','documentation/package-lock.json']) {
     await fs.cp(path.join('/app',name),path.join(workspace,name),{
       recursive:true,
       filter:source=>source!=='/app/public/multimedia/documentacion'&&!source.startsWith('/app/public/multimedia/documentacion/')
     });
   }
+}
+// La portada de la documentación muestra los productos como tarjetas: sus títulos pasan de «###» a una lista (el texto no cambia).
+for(const relative of ['documentation/docs/intro.md','documentation/i18n/en/docusaurus-plugin-content-docs/current/intro.md']){
+  const file=path.join(workspace,relative),text=await fs.readFile(file,'utf8');
+  const next=text.replace(/### (\[[^\]]+\]\([^)]+\))\r?\n\r?\n([^\r\n]+)/g,(match,link,body)=>`- ${link}\n  ${body}`);
+  if(next!==text)await fs.writeFile(file,next);
 }
 const renamedDocuments = await upgradeDocumentationBrand(workspace);
 if (renamedDocuments) console.log(`Marca IFINDIT LAKEHOUSE actualizada en ${renamedDocuments} documentos existentes.`);

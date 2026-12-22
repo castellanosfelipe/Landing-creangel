@@ -19,6 +19,6 @@ export async function sourceFingerprint(root) {
     else if(stat.isDirectory())for(const name of (await fs.readdir(path.join(root,relative))).sort())await visit(path.posix.join(relative,name));
     hash.update('\0');
   }
-  for(const name of ['documentation/docs','documentation/i18n/en/docusaurus-plugin-content-docs/current','public/multimedia/documentacion','public/admin','ops/build.mjs','ops/storage/published-media.mjs','package.json','package-lock.json','documentation/docusaurus.config.js','documentation/plugins','documentation/src','documentation/package.json','documentation/package-lock.json','.portal-site-code'])await visit(name);
+  for(const name of ['documentation/docs','documentation/i18n/en/docusaurus-plugin-content-docs/current','public/multimedia/documentacion','public/admin','ops/build.mjs','ops/storage/published-media.mjs','package.json','package-lock.json','documentation/docusaurus.config.js','documentation/plugins','documentation/src','documentation/static','documentation/i18n/en/docusaurus-theme-classic','documentation/package.json','documentation/package-lock.json','.portal-site-code'])await visit(name);
   return hash.digest('hex');
 }

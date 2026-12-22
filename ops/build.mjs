@@ -66,10 +66,10 @@ for (const route of siteConfig.routes) {
   const file = path.join(output, name);
   const english = route.startsWith('/en/');
   let html = fs.readFileSync(file, 'utf8');
-  // Keep the commercial website intact and expose the new documentation.
+  // Keep the commercial website intact and expose the new documentation (not inside breadcrumbs: " / ").
   const label = english ? 'Documentation' : 'Documentación';
   const href = english ? '/documentacion/en/' : '/documentacion/';
-  html = html.replace(/(<a href="[^"]*recursos\/">)(Resources|Recursos)(<\/a>)/g, `<a href="${href}">${label}</a>$1$2$3`);
+  html = html.replace(/(?<! \/ )(<a href="[^"]*recursos\/">)(Resources|Recursos)(<\/a>)/g, `<a href="${href}">${label}</a>$1$2$3`);
   fs.writeFileSync(file, html);
 }
 // Rebuild crawl files from canonical HTML, including both documentation locales.

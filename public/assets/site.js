@@ -82,12 +82,13 @@ function enablePageNavigation() {
   window.addEventListener('keydown', stopPageScroll);
 }
 
-const menuButton=document.querySelector('#menuToggle'),mobileMenu=document.querySelector('#mobileNav'),productButton=document.querySelector('#productToggle'),productMenu=document.querySelector('#productMenu');
-function closeMenus(){for(const [button,panel] of [[menuButton,mobileMenu],[productButton,productMenu]]){if(button&&panel){button.setAttribute('aria-expanded','false');panel.hidden=true}}}
-for(const [button,panel] of [[menuButton,mobileMenu],[productButton,productMenu]])button?.addEventListener('click',()=>{const open=panel.hidden;closeMenus();panel.hidden=!open;button.setAttribute('aria-expanded',String(open));});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(productMenu&&!productMenu.hidden){closeMenus();productButton.focus()}else if(mobileMenu&&!mobileMenu.hidden){closeMenus();menuButton.focus()}}});
+// El menú de productos lo maneja assets/nav/nav.js; aquí solo el menú móvil.
+const menuButton=document.querySelector('#menuToggle'),mobileMenu=document.querySelector('#mobileNav');
+function closeMenus(){if(menuButton&&mobileMenu){menuButton.setAttribute('aria-expanded','false');mobileMenu.hidden=true}}
+menuButton?.addEventListener('click',()=>{const open=mobileMenu.hidden;closeMenus();mobileMenu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenu&&!mobileMenu.hidden){closeMenus();menuButton.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))closeMenus()});
-matchMedia('(max-width:1240px)').addEventListener('change',()=>{const inHeader=document.querySelector('.site-header')?.contains(document.activeElement);closeMenus();if(inHeader)(matchMedia('(max-width:1240px)').matches?menuButton:productButton)?.focus()});
+matchMedia('(max-width:1240px)').addEventListener('change',()=>{const inHeader=document.querySelector('.site-header')?.contains(document.activeElement);closeMenus();if(inHeader)(matchMedia('(max-width:1240px)').matches?menuButton:document.querySelector('#productToggle'))?.focus()});
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase(siteLanguage).trim();
 const featureCatalog = document.querySelector('.feature-catalog');
 if (featureCatalog) {

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diseño web de CREANGEL"
+  short_description: "Composición y movimiento del portal CREANGEL"
+  default_prompt: "Usa $creangel-diseno para rediseñar esta página con la marca CREANGEL y comprobar su comportamiento en móvil."
